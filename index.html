@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Silk Serpent</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <!-- Minimal HUD -->
+  <div id="hud" class="hidden">
+    <div class="hud-left">
+      <div class="stat-label">DISTANCE</div>
+      <div class="stat-value" id="scoreVal">0</div>
+      <div class="stat-sub">BEST <span id="bestVal">0</span></div>
+    </div>
+
+    <div class="hud-center">
+      <div class="bar-wrap">
+        <div class="bar-label">SILK</div>
+        <div class="bar-track">
+          <div class="bar-fill silk-fill" id="silkBar"></div>
+        </div>
+      </div>
+      <div class="bar-wrap">
+        <div class="bar-label">DASH</div>
+        <div class="bar-track">
+          <div class="bar-fill dash-fill" id="dashBar"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hud-right">
+      <div class="stat-label">SLAYED</div>
+      <div class="stat-value accent" id="killsVal">0</div>
+      <div class="combo-badge" id="comboVal"></div>
+    </div>
+  </div>
+
+  <!-- Start Screen -->
+  <div id="startOverlay" class="overlay">
+    <div class="card">
+      <div class="eyebrow">MOMENTUM &bull; FLIGHT &bull; COMBAT</div>
+      <h1>SILK<br/><span>SERPENT</span></h1>
+      <p class="tagline">Slither over ancient twilight ridges. Glide across the abyss. Slice through sentinel wisps.</p>
+
+      <div class="controls-grid">
+        <div class="ctrl">
+          <kbd>SPACE</kbd> / <kbd>Click</kbd>
+          <span>Jump &amp; Glide (in air)</span>
+        </div>
+        <div class="ctrl">
+          <kbd>S</kbd> / <kbd>&darr;</kbd>
+          <span>Dive for Hill Momentum</span>
+        </div>
+        <div class="ctrl">
+          <kbd>SHIFT</kbd> / <kbd>Right-Click</kbd> / <kbd>E</kbd>
+          <span>Silk Needle Strike</span>
+        </div>
+      </div>
+
+      <button id="startBtn" class="btn-primary">PLAY</button>
+    </div>
+  </div>
+
+  <!-- Game Over Screen -->
+  <div id="overOverlay" class="overlay hidden">
+    <div class="card">
+      <div class="eyebrow danger">RUN ENDED</div>
+      <h2 id="overReason">Fell into the mist</h2>
+      <div class="summary-grid">
+        <div class="sum-box">
+          <div class="stat-label">DISTANCE</div>
+          <div class="stat-value" id="finalScore">0</div>
+        </div>
+        <div class="sum-box">
+          <div class="stat-label">SLAYED</div>
+          <div class="stat-value accent" id="finalKills">0</div>
+        </div>
+        <div class="sum-box">
+          <div class="stat-label">BEST</div>
+          <div class="stat-value" id="finalBest">0</div>
+        </div>
+      </div>
+      <button id="retryBtn" class="btn-primary">PLAY AGAIN</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
